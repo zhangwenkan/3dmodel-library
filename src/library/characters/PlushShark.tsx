@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import * as THREE from "three";
 import { GRADIENTS, outlined } from "../core/toon";
 
@@ -23,14 +23,11 @@ export function PlushShark({
   scale = 1,
   idle = true,
 }: PlushSharkProps) {
-  const plushRef = useRef<THREE.Group>(null);
-
-  const group = useMemo(() => {
+  const plush = useMemo(() => {
     const toon = (c: string) =>
       new THREE.MeshToonMaterial({ color: c, gradientMap: GRADIENTS.g3 });
 
     const plush = new THREE.Group();
-    plushRef.current = plush;
 
     const body = new THREE.Mesh(
       new THREE.CapsuleGeometry(0.26, 0.5, 6, 12),
@@ -101,15 +98,13 @@ export function PlushShark({
 
   useFrame(({ clock }) => {
     if (!idle) return;
-    const plush = plushRef.current;
-    if (!plush) return;
     const br = 1 + Math.sin(clock.elapsedTime * 1.1) * 0.03;
     plush.scale.set(br * scale, (1 / Math.sqrt(br)) * scale, br * scale);
   });
 
   return (
     <primitive
-      object={group}
+      object={plush}
       position={position}
       rotation={[0, rotationY, 0]}
       scale={scale}

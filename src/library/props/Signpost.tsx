@@ -24,11 +24,17 @@ export function Signpost({
   position = [0, 0, 0],
   aims = {},
 }: SignpostProps) {
+  const px = position[0];
+  const pz = position[2];
+  const fireX = aims.campfire?.x;
+  const fireZ = aims.campfire?.z;
+  const dockX = aims.dock?.x;
+  const dockZ = aims.dock?.z;
+
   const group = useMemo(() => {
     const toon = (c: string) =>
       new THREE.MeshToonMaterial({ color: c, gradientMap: GRADIENTS.g3 });
 
-    const [px, , pz] = position;
     const g = new THREE.Group();
 
     const post = new THREE.Mesh(
@@ -66,22 +72,13 @@ export function Signpost({
       g.add(holder);
     }
 
-    const fire = aims.campfire ?? { x: 3, z: -1.8 };
-    const dock = aims.dock ?? { x: 3, z: 30 };
+    const fire = { x: fireX ?? 3, z: fireZ ?? -1.8 };
+    const dock = { x: dockX ?? 3, z: dockZ ?? 30 };
     board(1.34, fire.x, fire.z);
     board(1.02, dock.x, dock.z, DOCK_WOOD);
 
     return g;
-    // rebuild when aim targets or horizontal placement change
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    position[0],
-    position[2],
-    aims.campfire?.x,
-    aims.campfire?.z,
-    aims.dock?.x,
-    aims.dock?.z,
-  ]);
+  }, [px, pz, fireX, fireZ, dockX, dockZ]);
 
   return <primitive object={group} position={position} />;
 }

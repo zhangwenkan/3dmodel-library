@@ -85,7 +85,8 @@ export function ShoreDressing({
       const rad = i % 2 === 0 ? 1.0 : 0.46;
       const sx = Math.cos(ang) * rad;
       const sy = Math.sin(ang) * rad;
-      i === 0 ? starShape.moveTo(sx, sy) : starShape.lineTo(sx, sy);
+      if (i === 0) starShape.moveTo(sx, sy);
+      else starShape.lineTo(sx, sy);
     }
     starShape.closePath();
     const starGeo = new THREE.ExtrudeGeometry(starShape, {
@@ -226,7 +227,8 @@ export function Starfish({
       const rad = i % 2 === 0 ? 1.0 : 0.46;
       const sx = Math.cos(ang) * rad;
       const sy = Math.sin(ang) * rad;
-      i === 0 ? starShape.moveTo(sx, sy) : starShape.lineTo(sx, sy);
+      if (i === 0) starShape.moveTo(sx, sy);
+      else starShape.lineTo(sx, sy);
     }
     starShape.closePath();
     const g = new THREE.ExtrudeGeometry(starShape, {

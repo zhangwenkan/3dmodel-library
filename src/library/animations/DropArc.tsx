@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { createItemMesh } from "../props/ItemMesh";
 
@@ -27,6 +27,18 @@ type DropState = {
   k: number;
 };
 
+function rollDropState(): DropState {
+  const a = Math.random() * Math.PI * 2;
+  return {
+    vx: Math.cos(a) * (0.5 + Math.random() * 0.8),
+    vy: 1.0 + Math.random() * 1.2,
+    vz: Math.sin(a) * (0.5 + Math.random() * 0.8),
+    rest: false,
+    spin: (Math.random() - 0.5) * 6,
+    k: 0,
+  };
+}
+
 /**
  * Presentation drop: arc + soft bounce + idle spin. No inventory collection.
  */
@@ -41,32 +53,40 @@ export function DropArc({
   const mesh = useMemo(() => createItemMesh(itemId), [itemId]);
   const state = useRef<DropState | null>(null);
   const restNotified = useRef(false);
-  const [, bump] = useState(0);
+  const onRestRef = useRef(onRest);
+  const originRef = useRef(origin);
+  const scaleRef = useRef(scale);
+  const groundYRef = useRef(groundY);
+  const loopEveryRef = useRef(loopEvery);
 
-  const reset = () => {
-    const a = Math.random() * Math.PI * 2;
-    state.current = {
-      vx: Math.cos(a) * (0.5 + Math.random() * 0.8),
-      vy: 1.0 + Math.random() * 1.2,
-      vz: Math.sin(a) * (0.5 + Math.random() * 0.8),
-      rest: false,
-      spin: (Math.random() - 0.5) * 6,
-      k: 0,
-    };
-    mesh.position.set(origin[0], origin[1], origin[2]);
+  useLayoutEffect(() => {
+    onRestRef.current = onRest;
+  }, [onRest]);
+
+  useLayoutEffect(() => {
+    originRef.current = origin;
+    scaleRef.current = scale;
+    groundYRef.current = groundY;
+    loopEveryRef.current = loopEvery;
+  }, [origin, scale, groundY, loopEvery]);
+
+  const ox = origin[0];
+  const oy = origin[1];
+  const oz = origin[2];
+
+  useLayoutEffect(() => {
+    state.current = rollDropState();
+    mesh.position.set(ox, oy, oz);
     mesh.scale.setScalar(scale);
     restNotified.current = false;
-  };
-
-  useMemo(() => {
-    reset();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [itemId, origin[0], origin[1], origin[2], scale]);
+  }, [mesh, itemId, ox, oy, oz, scale]);
 
   useFrame(({ clock }, dt) => {
     const d = state.current;
     if (!d) return;
     const t = clock.elapsedTime;
+    const gy = groundYRef.current;
+    const loop = loopEveryRef.current;
 
     if (!d.rest) {
       d.vy -= 9 * dt;
@@ -74,8 +94,8 @@ export function DropArc({
       mesh.position.y += d.vy * dt;
       mesh.position.z += d.vz * dt;
       mesh.rotation.y += d.spin * dt;
-      if (mesh.position.y <= groundY) {
-        mesh.position.y = groundY;
+      if (mesh.position.y <= gy) {
+        mesh.position.y = gy;
         if (d.vy < -1.2) {
           d.vy *= -0.42;
           d.vx *= 0.6;
@@ -84,18 +104,21 @@ export function DropArc({
           d.rest = true;
           if (!restNotified.current) {
             restNotified.current = true;
-            onRest?.();
+            onRestRef.current?.();
           }
         }
       }
     } else {
-      mesh.position.y = groundY + 0.015 + Math.sin(t * 2.4 + d.spin) * 0.014;
+      mesh.position.y = gy + 0.015 + Math.sin(t * 2.4 + d.spin) * 0.014;
       mesh.rotation.y += dt * 0.5;
-      if (loopEvery > 0) {
+      if (loop > 0) {
         d.k += dt;
-        if (d.k >= loopEvery) {
-          reset();
-          bump((n) => n + 1);
+        if (d.k >= loop) {
+          const o = originRef.current;
+          state.current = rollDropState();
+          mesh.position.set(o[0], o[1], o[2]);
+          mesh.scale.setScalar(scaleRef.current);
+          restNotified.current = false;
         }
       }
     }

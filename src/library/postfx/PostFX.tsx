@@ -157,6 +157,8 @@ export function PostFXPipeline({
       handle.dispose();
       if (handleRef.current === handle) handleRef.current = null;
     };
+    // size applied via setSize below; recreate only when pipeline inputs change
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gl, scene, camera, enabled, settings]);
 
   useEffect(() => {

@@ -48,11 +48,10 @@ export type ExplorerParts = {
   handL: THREE.Group;
 };
 
-function toon(color: string, flat = false) {
+function toon(color: string) {
   return new THREE.MeshToonMaterial({
     color,
     gradientMap: GRADIENTS.g3,
-    flatShading: flat,
   });
 }
 
@@ -80,7 +79,7 @@ function buildHead(headG: THREE.Group) {
 
   const hairCap = new THREE.Mesh(
     new THREE.SphereGeometry(0.44, 18, 16, 0, Math.PI * 2, 0, Math.PI * 0.5),
-    toon(C.hair, true),
+    toon(C.hair),
   );
   hairCap.position.y = 0.34;
   outlined(headG, hairCap, 0.03);
@@ -91,7 +90,7 @@ function buildHead(headG: THREE.Group) {
     const r = 0.1 - Math.abs(i - (FRINGE - 1) / 2) * 0.011;
     const lobe = new THREE.Mesh(
       new THREE.SphereGeometry(r, 12, 12),
-      toon(C.hair, true),
+      toon(C.hair),
     );
     lobe.position.set(Math.sin(phi) * 0.41, 0.37, Math.cos(phi) * 0.41);
     lobe.scale.set(1.0, 0.85, 0.7);
@@ -100,7 +99,7 @@ function buildHead(headG: THREE.Group) {
 
   const hairBack = new THREE.Mesh(
     new THREE.SphereGeometry(0.38, 16, 14),
-    toon(C.hair, true),
+    toon(C.hair),
   );
   hairBack.position.set(0, 0.18, -0.12);
   hairBack.scale.set(1.22, 1.22, 0.88);
@@ -109,7 +108,7 @@ function buildHead(headG: THREE.Group) {
   for (const sx of [-1, 1] as const) {
     const bun = new THREE.Mesh(
       new THREE.SphereGeometry(0.15, 12, 12),
-      toon(C.hair, true),
+      toon(C.hair),
     );
     bun.position.set(sx * 0.42, 0.3, -0.02);
     outlined(headG, bun, 0.028);

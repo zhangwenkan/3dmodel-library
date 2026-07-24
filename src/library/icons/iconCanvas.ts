@@ -1,10 +1,9 @@
-// @ts-nocheck
+// @ts-nocheck — procedural canvas painters; loose canvas drawing helpers
 // Procedural item icons: fish, crop and treasure drawn in canvas —
 // flat warm fills, soft darker underside, bright fleck, sepia ink outline.
 // iconCanvas(id) is cached; silhouettes reuse the same drawing.
 import {
   FISH,
-  CROPS,
   cropById,
   treasureById,
   type CropDef,
@@ -12,29 +11,6 @@ import {
 } from "../data/islandCatalog";
 
 const INK = "#3a2417";
-
-function ensureRoundRect(ctx: CanvasRenderingContext2D) {
-  const c = ctx as CanvasRenderingContext2D & {
-    roundRect?: (
-      x: number,
-      y: number,
-      w: number,
-      h: number,
-      r: number,
-    ) => void;
-  };
-  if (typeof c.roundRect !== "function") {
-    c.roundRect = (x, y, w, h, r) => {
-      const rr = Math.min(r, w / 2, h / 2);
-      c.moveTo(x + rr, y);
-      c.arcTo(x + w, y, x + w, y + h, rr);
-      c.arcTo(x + w, y + h, x, y + h, rr);
-      c.arcTo(x, y + h, x, y, rr);
-      c.arcTo(x, y, x + w, y, rr);
-      c.closePath();
-    };
-  }
-}
 
 const VB = 100;                 // all painters draw in a 100×100 viewbox
 
@@ -672,7 +648,8 @@ const TREASURE_PAINTERS: Record<string, (ctx: CanvasRenderingContext2D) => void>
       const ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
       const rad = i % 2 === 0 ? 30 : 14;
       const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
     }
     ctx.closePath(); ctx.fill(); ink(ctx);
     ctx.fillStyle = '#e2937a';
@@ -691,7 +668,8 @@ const TREASURE_PAINTERS: Record<string, (ctx: CanvasRenderingContext2D) => void>
       const ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
       const rad = i % 2 === 0 ? 31 : 16;
       const x = Math.cos(ang) * rad, y = Math.sin(ang) * rad;
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
     }
     ctx.closePath(); ctx.fill(); ink(ctx);
     ctx.fillStyle = '#f2ce62';                          // sun-warmed middle

@@ -20,6 +20,7 @@ export function BeachChair({
   rotationY = 0,
   colors = ["#fff6e4", "#e07a6e"],
 }: BeachChairProps) {
+  const [stripeA, stripeB] = colors;
   const group = useMemo(() => {
     const toon = (c: string) =>
       new THREE.MeshToonMaterial({ color: c, gradientMap: GRADIENTS.g3 });
@@ -43,15 +44,15 @@ export function BeachChair({
         g.add(leg);
       }
     }
-    const seat = stripes(0.86, 0.06, 1.1, colors[0], colors[1], 5);
+    const seat = stripes(0.86, 0.06, 1.1, stripeA, stripeB, 5);
     seat.position.set(0, 0.38, 0.25);
     g.add(seat);
-    const back = stripes(0.86, 0.06, 0.85, colors[0], colors[1], 5);
+    const back = stripes(0.86, 0.06, 0.85, stripeA, stripeB, 5);
     back.position.set(0, 0.62, -0.62);
     back.rotation.x = -1.05;
     g.add(back);
     return g;
-  }, [colors[0], colors[1]]);
+  }, [stripeA, stripeB]);
 
   return (
     <primitive

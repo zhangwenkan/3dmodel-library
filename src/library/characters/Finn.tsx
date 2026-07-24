@@ -1,7 +1,7 @@
 "use client";
 
 import { useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useMemo } from "react";
 import * as THREE from "three";
 import { GRADIENTS, outlined } from "../core/toon";
 
@@ -31,16 +31,13 @@ export function Finn({
   scale = 1,
   idle = true,
 }: FinnProps) {
-  const rigRef = useRef<THREE.Group>(null);
-
-  const group = useMemo(() => {
+  const parts = useMemo(() => {
     const toon = (c: string) =>
       new THREE.MeshToonMaterial({ color: c, gradientMap: GRADIENTS.g3 });
 
     const root = new THREE.Group();
     const rig = new THREE.Group();
     root.add(rig);
-    rigRef.current = rig;
 
     const torso = new THREE.Mesh(
       new THREE.CylinderGeometry(0.24, 0.34, 0.5, 12),
@@ -176,21 +173,19 @@ export function Finn({
       outlined(leg, sole, 0.015);
     }
 
-    return root;
+    return { root, rig };
   }, []);
 
   useFrame(({ clock }) => {
     if (!idle) return;
-    const rig = rigRef.current;
-    if (!rig) return;
     const bobT = clock.elapsedTime;
-    rig.position.y = Math.sin(bobT * 1.7) * 0.02;
-    rig.rotation.z = Math.sin(bobT * 0.9) * 0.02;
+    parts.rig.position.y = Math.sin(bobT * 1.7) * 0.02;
+    parts.rig.rotation.z = Math.sin(bobT * 0.9) * 0.02;
   });
 
   return (
     <primitive
-      object={group}
+      object={parts.root}
       position={position}
       rotation={[0, rotationY, 0]}
       scale={scale}

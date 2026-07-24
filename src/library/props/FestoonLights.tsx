@@ -42,10 +42,12 @@ export function FestoonLights({
   bulbCount = 5,
   lit = false,
 }: FestoonLightsProps) {
+  const [fx, fy, fz] = from;
+  const [tx, ty, tz] = to;
   const group = useMemo(() => {
     const g = new THREE.Group();
-    const p0 = new THREE.Vector3(...from);
-    const p1 = new THREE.Vector3(...to);
+    const p0 = new THREE.Vector3(fx, fy, fz);
+    const p1 = new THREE.Vector3(tx, ty, tz);
     const mid = p0.clone().lerp(p1, 0.5);
     mid.y -= sag;
     const curve = new THREE.QuadraticBezierCurve3(p0, mid, p1);
@@ -90,7 +92,7 @@ export function FestoonLights({
     }
 
     return g;
-  }, [from[0], from[1], from[2], to[0], to[1], to[2], sag, bulbCount, lit]);
+  }, [fx, fy, fz, tx, ty, tz, sag, bulbCount, lit]);
 
   return <primitive object={group} />;
 }
