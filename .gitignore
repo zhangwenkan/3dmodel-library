@@ -41,3 +41,10 @@ next-env.d.ts
 
 # local tools
 .claude
+
+# never store live-site source dumps in this project
+/_ref/
+/piggy-*/
+/piggy-src/
+/piggy-live-source/
+/piggy-island-source/

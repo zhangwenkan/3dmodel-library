@@ -12,3 +12,8 @@ export { SmokePuff, type SmokePuffProps } from "./SmokePuff";
 export { ZzzSprite, type ZzzSpriteProps } from "./ZzzSprite";
 export { SunDisc, type SunDiscProps } from "./SunDisc";
 export { MoonDisc, type MoonDiscProps } from "./MoonDisc";
+export {
+  BeachGlint,
+  createBeachGlintTexture,
+  type BeachGlintProps,
+} from "./BeachGlint";

@@ -5,9 +5,14 @@ import { OrbitControls, ContactShadows } from "@react-three/drei";
 import { Suspense, useMemo, useRef } from "react";
 import * as THREE from "three";
 import {
+  AmbientFishShadows,
   BeachChair,
+  BeachGlint,
   Boat,
+  Bobber,
   Campfire,
+  ClayPotCluster,
+  CompostSack,
   CropPlant,
   DayNightEnvironment,
   Dock,
@@ -16,11 +21,16 @@ import {
   FestoonLights,
   Finn,
   Fish,
+  FishingKit,
+  FishingLineDemo,
   FishingRod,
   FlowerSprite,
   FriendlyFin,
   FruitTree,
+  GardenFence,
   GardenLantern,
+  GardenPreset,
+  GardenStool,
   GlowDisc,
   GrassTuft,
   IceCreamCart,
@@ -41,6 +51,7 @@ import {
   Pig,
   PlushShark,
   PostFXPipeline,
+  RainSheet,
   Resort,
   Rock,
   Scarecrow,
@@ -54,10 +65,13 @@ import {
   SparkleBurst,
   Starfish,
   SunDisc,
+  TallGrassClump,
   Tent,
+  ToolRack,
   TreeShake,
   WaterSplash,
   WateringCan,
+  WateringDrizzle,
   WelcomeSign,
   Wheelbarrow,
   ZzzSprite,
@@ -282,6 +296,35 @@ function PreviewScene({
         );
       case "fishing-rod":
         return <FishingRod position={[0, 0.3, 0]} />;
+      case "bobber":
+        return (
+          <group>
+            <Bobber position={[-0.35, 0.12, 0]} anim />
+            <Bobber position={[0.35, 0.12, 0]} anim dip={-0.12} />
+          </group>
+        );
+      case "fishing-line":
+        return (
+          <group>
+            <FishingRod position={[0, 0.2, 0]} />
+            <FishingLineDemo tip={[0, 1.35, 0.35]} bobberBase={[0.15, 0.12, 2.6]} />
+            <Bobber position={[0.15, 0.12, 2.6]} anim />
+          </group>
+        );
+      case "fish-shadow":
+        return (
+          <group>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
+              <circleGeometry args={[3.2, 40]} />
+              <meshToonMaterial
+                color={PALETTE.water.shallow}
+                transparent
+                opacity={0.88}
+              />
+            </mesh>
+            <AmbientFishShadows center={[0, 0]} waterLevel={0.18} />
+          </group>
+        );
       case "icons-gallery": {
         const ids = [
           "coin",
@@ -345,6 +388,53 @@ function PreviewScene({
         return <Wheelbarrow />;
       case "garden-lantern":
         return <GardenLantern lit />;
+      case "garden-fence":
+        return <GardenFence length={3.6} position={[0, 0, -1.8]} />;
+      case "tool-rack":
+        return <ToolRack />;
+      case "garden-stool":
+        return (
+          <group>
+            <GardenStool />
+            <WateringCan position={[0, 0.48, 0]} rotationY={0.6} />
+          </group>
+        );
+      case "clay-pot":
+        return <ClayPotCluster />;
+      case "watering-drizzle":
+        return (
+          <group>
+            <WateringCan position={[0, 0.2, 0]} rotationY={-Math.PI / 2} />
+            <WateringDrizzle
+              origin={[0.27, 0.35, 0]}
+              target={[0.9, 0]}
+              floorY={0.05}
+              active
+            />
+            <SoilBed position={[0.9, 0, 0]} wet />
+          </group>
+        );
+      case "compost-sack":
+        return <CompostSack />;
+      case "tall-grass-clump":
+        return (
+          <group>
+            <TallGrassClump seed={1} position={[-0.5, 0, 0]} />
+            <TallGrassClump seed={2} position={[0.45, 0, 0.2]} night />
+            <TallGrassClump seed={3} position={[0.05, 0, -0.45]} />
+          </group>
+        );
+      case "beach-glint":
+        return (
+          <group>
+            <BeachGlint position={[0, 0.32, 0]} size={0.34} />
+            <BeachGlint position={[0.55, 0.32, 0.2]} size={0.5} />
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+              <circleGeometry args={[1.4, 28]} />
+              <meshToonMaterial color={PALETTE.sand} />
+            </mesh>
+          </group>
+        );
       case "anim-explorer-poses":
         return (
           <group>
@@ -452,6 +542,20 @@ function PreviewScene({
             islet={{ x: 16, z: 42, r: 10 }}
           />
         );
+      case "garden-preset":
+        return <GardenPreset />;
+      case "fishing-kit":
+        return <FishingKit />;
+      case "rain-sheet":
+        return (
+          <group>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+              <circleGeometry args={[5, 40]} />
+              <meshToonMaterial color={PALETTE.sand} />
+            </mesh>
+            <RainSheet cloud={1} raining force />
+          </group>
+        );
       case "orbit-camera":
         return <OrbitCameraDemo />;
       case "glow-disc":
@@ -525,6 +629,9 @@ function PreviewScene({
     entry.id !== "shore-dressing" &&
     entry.id !== "postfx" &&
     entry.id !== "island-preset" &&
+    entry.id !== "garden-preset" &&
+    entry.id !== "fishing-kit" &&
+    entry.id !== "rain-sheet" &&
     entry.id !== "resort" &&
     entry.id !== "moon-disc" &&
     entry.id !== "festoon-lights";

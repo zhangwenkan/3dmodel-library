@@ -53,12 +53,15 @@ export {
   ZzzSprite,
   SunDisc,
   MoonDisc,
+  BeachGlint,
+  createBeachGlintTexture,
   type GlowDiscProps,
   type ColorStop,
   type SmokePuffProps,
   type ZzzSpriteProps,
   type SunDiscProps,
   type MoonDiscProps,
+  type BeachGlintProps,
 } from "./sprites";
 
 export {
@@ -84,6 +87,11 @@ export {
   FlowerSprite,
   type MeadowGrassProps,
 } from "./grass/MeadowGrass";
+export {
+  TallGrassClump,
+  createTallGrassClumpMesh,
+  type TallGrassClumpProps,
+} from "./grass/TallGrassClump";
 
 export {
   FruitTree,
@@ -137,6 +145,24 @@ export {
   FishingRod,
   type FishingRodProps,
 } from "./props/FishingRod";
+export {
+  createBobberMesh,
+  Bobber,
+  type BobberProps,
+} from "./props/Bobber";
+export {
+  sagForDistance,
+  writeFishingLine,
+  FishingLine,
+  FishingLineDemo,
+  type FishingLineProps,
+} from "./props/FishingLine";
+export {
+  createFishShadowMesh,
+  FishShadow,
+  AmbientFishShadows,
+  type FishShadowProps,
+} from "./props/FishShadow";
 
 export {
   FISH,
@@ -170,6 +196,24 @@ export {
   SeedCrate,
   Wheelbarrow,
   GardenLantern,
+  GardenFence,
+  createFencePostMesh,
+  createFenceRunMesh,
+  Hoe,
+  Rake,
+  ToolRack,
+  createHoeMesh,
+  createRakeMesh,
+  createToolRackMesh,
+  createToolRackWithToolsMesh,
+  GardenStool,
+  createGardenStoolMesh,
+  ClayPot,
+  ClayPotCluster,
+  createClayPotMesh,
+  WateringDrizzle,
+  CompostSack,
+  createCompostSackMesh,
   type ScarecrowProps,
   type WateringCanProps,
   type SoilBedProps,
@@ -177,6 +221,12 @@ export {
   type SeedCrateProps,
   type WheelbarrowProps,
   type GardenLanternProps,
+  type GardenFenceProps,
+  type GardenToolProps,
+  type GardenStoolProps,
+  type ClayPotProps,
+  type WateringDrizzleProps,
+  type CompostSackProps,
 } from "./garden";
 
 export { Pig, type PigProps } from "./characters/Pig";
@@ -221,12 +271,21 @@ export {
   type EnvKey,
 } from "./environment/DayNightEnvironment";
 export { NightSky, type NightSkyProps } from "./environment/NightSky";
+export { RainSheet, type RainSheetProps } from "./environment/RainSheet";
 
 export {
   IslandPreset,
   IslandLights,
   type IslandPresetProps,
 } from "./scenes/IslandPreset";
+export {
+  GardenPreset,
+  type GardenPresetProps,
+} from "./scenes/GardenPreset";
+export {
+  FishingKit,
+  type FishingKitProps,
+} from "./scenes/FishingKit";
 
 export {
   CATALOG,

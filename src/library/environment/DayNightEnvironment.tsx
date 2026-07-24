@@ -11,10 +11,10 @@ import {
   type ReactNode,
 } from "react";
 import * as THREE from "three";
-import { WIND } from "../core/palette";
 import { SkyDome } from "../sky/SkyDome";
 import { locateKey, nightOf } from "./keys";
 import { NightSky } from "./NightSky";
+import { RainSheet } from "./RainSheet";
 
 export type WeatherName = "clear" | "rain";
 
@@ -79,86 +79,6 @@ function drawSunFace(g: CanvasRenderingContext2D, size: number) {
   g.fillStyle = body;
   g.fillRect(0, 0, size, size);
   g.restore();
-}
-
-function RainSheet({
-  cloud,
-  raining,
-  night,
-}: {
-  cloud: number;
-  raining: boolean;
-  night: number;
-}) {
-  const linesRef = useRef<THREE.LineSegments>(null);
-  const drops = useMemo(
-    () =>
-      Array.from({ length: 280 }, () => ({
-        x: (Math.random() - 0.5) * 34,
-        z: (Math.random() - 0.5) * 34,
-        y: Math.random() * 16,
-        len: 0.3 + Math.random() * 0.25,
-        spd: 9 + Math.random() * 4,
-      })),
-    [],
-  );
-  const geometry = useMemo(() => {
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(new Float32Array(280 * 2 * 3), 3),
-    );
-    return geo;
-  }, []);
-  const slant = useMemo(() => ({ x: WIND.x * 0.2, z: WIND.y * 0.2 }), []);
-
-  useFrame((_, dt) => {
-    const lines = linesRef.current;
-    if (!lines) return;
-    if (!raining && cloud < 0.03) {
-      lines.visible = false;
-      return;
-    }
-    lines.visible = true;
-    const mat = lines.material as THREE.LineBasicMaterial;
-    mat.opacity =
-      0.38 * cloud * (raining ? 1 : 0.25) * (1 - night * 0.55);
-    const pos = geometry.attributes.position.array as Float32Array;
-    for (let i = 0; i < drops.length; i++) {
-      const p = drops[i];
-      p.y -= p.spd * dt;
-      if (p.y < -1) {
-        p.y = 14 + Math.random() * 2;
-        p.x = (Math.random() - 0.5) * 34;
-        p.z = (Math.random() - 0.5) * 34;
-      }
-      const o = i * 6;
-      pos[o] = p.x - slant.x * p.len;
-      pos[o + 1] = p.y + p.len;
-      pos[o + 2] = p.z - slant.z * p.len;
-      pos[o + 3] = p.x;
-      pos[o + 4] = p.y;
-      pos[o + 5] = p.z;
-    }
-    geometry.attributes.position.needsUpdate = true;
-  });
-
-  return (
-    <lineSegments
-      ref={linesRef}
-      geometry={geometry}
-      frustumCulled={false}
-      renderOrder={3}
-      visible={false}
-    >
-      <lineBasicMaterial
-        color={0xbfd4e2}
-        transparent
-        opacity={0}
-        depthWrite={false}
-      />
-    </lineSegments>
-  );
 }
 
 export type DayNightEnvironmentProps = {
