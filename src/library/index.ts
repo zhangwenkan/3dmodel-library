@@ -1,0 +1,238 @@
+/** 3D Resource Library — cozy cel-shaded island packs. */
+
+export { PALETTE, SUN_POS, WATER_LEVEL, WIND } from "./core/palette";
+export { GRADIENTS, gradientMap, outlined, toonMat } from "./core/toon";
+export { mulberry32 } from "./core/rng";
+export {
+  useWindSway,
+  windSwayRotation,
+} from "./core/useWindSway";
+
+export {
+  applyExplorerPose,
+  FISHING_POSE_CYCLE,
+  TreeShake,
+  applyTreeSway,
+  DropArc,
+  stepDropArc,
+  WaterSplash,
+  SparkleBurst,
+  LeafFlutter,
+  type ExplorerPose,
+  type ExplorerPoseParts,
+  type PoseOpts,
+  type TreeShakeHandle,
+  type TreeShakeProps,
+  type DropArcProps,
+  type WaterSplashHandle,
+  type WaterSplashProps,
+  type SparkleBurstHandle,
+  type SparkleBurstProps,
+  type LeafFlutterHandle,
+  type LeafFlutterProps,
+} from "./animations";
+
+export {
+  createOrbitFollowRig,
+  OrbitFollowRig,
+  type OrbitFollowRigOptions,
+  type OrbitFollowRigApi,
+  type OrbitFollowRigProps,
+  type OrbitFollowTarget,
+} from "./camera/OrbitFollowRig";
+
+export {
+  discTexture,
+  zzzTexture,
+  drawSunFace,
+  drawMoonFace,
+  sunFaceTexture,
+  moonFaceTexture,
+  GlowDisc,
+  SmokePuff,
+  ZzzSprite,
+  SunDisc,
+  MoonDisc,
+  type GlowDiscProps,
+  type ColorStop,
+  type SmokePuffProps,
+  type ZzzSpriteProps,
+  type SunDiscProps,
+  type MoonDiscProps,
+} from "./sprites";
+
+export {
+  createHeightfield,
+  defaultHeightfield,
+  type Heightfield,
+  type IslandOptions,
+} from "./terrain/heightfield";
+export { IslandTerrain, type IslandTerrainProps } from "./terrain/IslandTerrain";
+
+export { SkyDome, type SkyDomeProps } from "./sky/SkyDome";
+export {
+  Ocean,
+  type OceanProps,
+  type OceanHandle,
+} from "./water/Ocean";
+export { sampleWaterHeight } from "./water/sampleWaterHeight";
+
+
+export {
+  MeadowGrass,
+  GrassTuft,
+  FlowerSprite,
+  type MeadowGrassProps,
+} from "./grass/MeadowGrass";
+
+export {
+  FruitTree,
+  fruitTreePhase,
+  type FruitTreeProps,
+} from "./vegetation/FruitTree";
+export {
+  PalmTree,
+  palmTreePhase,
+  type PalmTreeProps,
+} from "./vegetation/PalmTree";
+
+export { Rock, type RockProps } from "./props/Rock";
+export { Dock, type DockProps } from "./props/Dock";
+export {
+  ShoreDressing,
+  Starfish,
+  type ShoreDressingProps,
+} from "./props/ShoreDressing";
+export { Campfire, type CampfireProps } from "./props/Campfire";
+export { Tent, type TentProps } from "./props/Tent";
+export { Boat, boatCollar, type BoatProps, type BoatStyle } from "./props/Boat";
+export {
+  Signpost,
+  type SignpostProps,
+  type SignpostAims,
+} from "./props/Signpost";
+export { stripes } from "./props/stripes";
+export { BeachChair, type BeachChairProps } from "./props/BeachChair";
+export { Parasol, type ParasolProps } from "./props/Parasol";
+export { IceCreamCart, type IceCreamCartProps } from "./props/IceCreamCart";
+export { ShopCounter, type ShopCounterProps } from "./props/ShopCounter";
+export {
+  FestoonLights,
+  type FestoonLightsProps,
+} from "./props/FestoonLights";
+export { WelcomeSign, type WelcomeSignProps } from "./props/WelcomeSign";
+export { FriendlyFin, type FriendlyFinProps } from "./props/FriendlyFin";
+export {
+  createItemMesh,
+  ItemMesh,
+  type ItemMeshProps,
+} from "./props/ItemMesh";
+export {
+  createFishMesh,
+  Fish,
+  type FishProps,
+} from "./props/Fish";
+export {
+  createFishingRodMesh,
+  FishingRod,
+  type FishingRodProps,
+} from "./props/FishingRod";
+
+export {
+  FISH,
+  CROPS,
+  TREASURES,
+  fishById,
+  cropById,
+  treasureById,
+  seedIdOf,
+  displayName,
+  timeWindow,
+  type FishDef,
+  type CropDef,
+  type TreasureDef,
+  type FishLook,
+  type FishShape,
+  type FishPattern,
+  type TimeWindow,
+} from "./data/islandCatalog";
+
+export { iconCanvas, silhouetteCanvas } from "./icons/iconCanvas";
+export { IconBillboard, type IconBillboardProps } from "./icons/IconBillboard";
+
+export {
+  Scarecrow,
+  WateringCan,
+  createWateringCanMesh,
+  SoilBed,
+  CropPlant,
+  createCropStageMesh,
+  SeedCrate,
+  Wheelbarrow,
+  GardenLantern,
+  type ScarecrowProps,
+  type WateringCanProps,
+  type SoilBedProps,
+  type CropPlantProps,
+  type SeedCrateProps,
+  type WheelbarrowProps,
+  type GardenLanternProps,
+} from "./garden";
+
+export { Pig, type PigProps } from "./characters/Pig";
+export {
+  Explorer,
+  createExplorerMesh,
+  type ExplorerProps,
+  type ExplorerAnim,
+} from "./characters/Explorer";
+export { Finn, type FinnProps } from "./characters/Finn";
+export { PlushShark, type PlushSharkProps } from "./characters/PlushShark";
+
+export {
+  Lighthouse,
+  LIGHTHOUSE_DECK_LOCAL,
+  type LighthouseProps,
+  type LighthouseMeta,
+  type LighthouseCollider,
+} from "./landmarks/Lighthouse";
+export { Resort, type ResortProps } from "./landmarks/Resort";
+
+export {
+  createPostFX,
+  PostFXPipeline,
+  DEFAULT_POSTFX,
+  type PostFXSettings,
+  type PostFXHandle,
+  type PostFXPipelineProps,
+} from "./postfx/PostFX";
+
+export {
+  DayNightEnvironment,
+  useDayNight,
+  useDayNightOptional,
+  nightOf,
+  timeLabel,
+  ENV_KEYS,
+  locateKey,
+  type DayNightEnvironmentProps,
+  type DayNightState,
+  type WeatherName,
+  type EnvKey,
+} from "./environment/DayNightEnvironment";
+export { NightSky, type NightSkyProps } from "./environment/NightSky";
+
+export {
+  IslandPreset,
+  IslandLights,
+  type IslandPresetProps,
+} from "./scenes/IslandPreset";
+
+export {
+  CATALOG,
+  CATEGORIES,
+  getByCategory,
+  getById,
+  type ResourceCategory,
+  type ResourceEntry,
+} from "./catalog";
