@@ -88,6 +88,17 @@ export const CATALOG: ResourceEntry[] = [
     tags: ["shader", "gradient", "golden-hour"],
   },
   {
+    id: "penguin-clouds",
+    name: "Penguin Clouds",
+    nameZh: "卡通云朵群",
+    category: "sky",
+    description:
+      "六款卡通低模云朵（大中小三档，来自 penguin.music），CloudDrift 自动排布成云群并缓慢漂移。",
+    importPath: "@/src/library/sky/Cloud",
+    frame: { position: [0, 6, 22], target: [0, 2, 0], fov: 46 },
+    tags: ["cloud", "glb", "cartoon", "drift"],
+  },
+  {
     id: "ocean",
     name: "Painterly Ocean",
     nameZh: "风格化海洋",
@@ -263,6 +274,17 @@ export const CATALOG: ResourceEntry[] = [
     importPath: "@/src/library/props/IceCreamCart",
     frame: { position: [3.5, 2.2, 4], target: [0, 1.0, 0], fov: 40 },
     tags: ["beach", "vendor", "stripes"],
+  },
+  {
+    id: "penguin-train",
+    name: "Penguin Train",
+    nameZh: "企鹅小火车",
+    category: "props",
+    description:
+      "三节企鹅车厢的卡通小火车（GLB 资产，来自 penguin.music 可视化作品）。moving 开启行驶摇摆。",
+    importPath: "@/src/library/props/Train",
+    frame: { position: [26, 14, 30], target: [0, 1, 0], fov: 40 },
+    tags: ["train", "penguin", "glb", "cartoon"],
   },
   {
     id: "shop-counter",

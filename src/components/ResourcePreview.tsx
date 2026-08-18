@@ -12,6 +12,8 @@ import {
   Bobber,
   Campfire,
   ClayPotCluster,
+  Cloud,
+  CloudDrift,
   CompostSack,
   CropPlant,
   DayNightEnvironment,
@@ -68,6 +70,7 @@ import {
   TallGrassClump,
   Tent,
   ToolRack,
+  Train,
   TreeShake,
   WaterSplash,
   WateringCan,
@@ -154,6 +157,8 @@ function PreviewScene({
         return <IslandTerrain heightfield={hf} size={80} segments={120} />;
       case "sky-dome":
         return <SkyDome />;
+      case "penguin-clouds":
+        return <CloudDrift position={[0, 3, 0]} />;
       case "ocean":
         return (
           <>
@@ -235,6 +240,12 @@ function PreviewScene({
         return <Parasol lean={0.12} />;
       case "ice-cream-cart":
         return <IceCreamCart />;
+      case "penguin-train":
+        return (
+          <group position={[0, 2, 0]}>
+            <Train moving />
+          </group>
+        );
       case "shop-counter":
         return <ShopCounter open />;
       case "festoon-lights":
@@ -634,12 +645,16 @@ function PreviewScene({
     entry.id !== "rain-sheet" &&
     entry.id !== "resort" &&
     entry.id !== "moon-disc" &&
-    entry.id !== "festoon-lights";
+    entry.id !== "festoon-lights" &&
+    entry.id !== "penguin-clouds";
 
   return (
     <>
-      {entry.id !== "moon-disc" && (
+      {entry.id !== "moon-disc" && entry.id !== "penguin-clouds" && (
         <color attach="background" args={[PALETTE.skyBot]} />
+      )}
+      {entry.id === "penguin-clouds" && (
+        <color attach="background" args={["#4a90c2"]} />
       )}
       {entry.id === "moon-disc" && (
         <color attach="background" args={["#1a2440"]} />

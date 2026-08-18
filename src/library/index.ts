@@ -74,6 +74,13 @@ export { IslandTerrain, type IslandTerrainProps } from "./terrain/IslandTerrain"
 
 export { SkyDome, type SkyDomeProps } from "./sky/SkyDome";
 export {
+  Cloud,
+  CloudDrift,
+  type CloudProps,
+  type CloudDriftProps,
+  type CloudVariant,
+} from "./sky/Cloud";
+export {
   Ocean,
   type OceanProps,
   type OceanHandle,
@@ -123,6 +130,7 @@ export { stripes } from "./props/stripes";
 export { BeachChair, type BeachChairProps } from "./props/BeachChair";
 export { Parasol, type ParasolProps } from "./props/Parasol";
 export { IceCreamCart, type IceCreamCartProps } from "./props/IceCreamCart";
+export { Train, type TrainProps } from "./props/Train";
 export { ShopCounter, type ShopCounterProps } from "./props/ShopCounter";
 export {
   FestoonLights,
