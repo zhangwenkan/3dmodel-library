@@ -17,3 +17,5 @@ export {
   createBeachGlintTexture,
   type BeachGlintProps,
 } from "./BeachGlint";
+export { CashBill, type CashBillProps } from "./CashBill";
+export { MusicNote, type MusicNoteProps } from "./MusicNote";

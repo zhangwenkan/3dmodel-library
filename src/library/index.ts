@@ -54,12 +54,16 @@ export {
   SunDisc,
   MoonDisc,
   BeachGlint,
+  CashBill,
+  MusicNote,
   createBeachGlintTexture,
   type GlowDiscProps,
   type ColorStop,
   type SmokePuffProps,
   type ZzzSpriteProps,
   type SunDiscProps,
+  type CashBillProps,
+  type MusicNoteProps,
   type MoonDiscProps,
   type BeachGlintProps,
 } from "./sprites";
@@ -73,13 +77,6 @@ export {
 export { IslandTerrain, type IslandTerrainProps } from "./terrain/IslandTerrain";
 
 export { SkyDome, type SkyDomeProps } from "./sky/SkyDome";
-export {
-  Cloud,
-  CloudDrift,
-  type CloudProps,
-  type CloudDriftProps,
-  type CloudVariant,
-} from "./sky/Cloud";
 export {
   Ocean,
   type OceanProps,
@@ -130,7 +127,13 @@ export { stripes } from "./props/stripes";
 export { BeachChair, type BeachChairProps } from "./props/BeachChair";
 export { Parasol, type ParasolProps } from "./props/Parasol";
 export { IceCreamCart, type IceCreamCartProps } from "./props/IceCreamCart";
-export { Train, type TrainProps } from "./props/Train";
+export { CDDisc, type CDDiscProps } from "./props/CDDisc";
+export { Speaker, type SpeakerProps } from "./props/Speaker";
+export { Ladder, type LadderProps } from "./props/Ladder";
+export { Table, type TableProps } from "./props/Table";
+export { Cigar, type CigarProps } from "./props/Cigar";
+export { Telephone, type TelephoneProps } from "./props/Telephone";
+export { LyricsPlacard, type LyricsPlacardProps } from "./props/LyricsPlacard";
 export { ShopCounter, type ShopCounterProps } from "./props/ShopCounter";
 export {
   FestoonLights,

@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, ContactShadows } from "@react-three/drei";
-import { Suspense, useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import {
   AmbientFishShadows,
@@ -11,9 +11,10 @@ import {
   Boat,
   Bobber,
   Campfire,
+  CDDisc,
+  CashBill,
+  Cigar,
   ClayPotCluster,
-  Cloud,
-  CloudDrift,
   CompostSack,
   CropPlant,
   DayNightEnvironment,
@@ -42,9 +43,12 @@ import {
   IslandTerrain,
   ItemMesh,
   LeafFlutter,
+  Ladder,
   Lighthouse,
+  LyricsPlacard,
   MeadowGrass,
   MoonDisc,
+  MusicNote,
   Ocean,
   OrbitFollowRig,
   PALETTE,
@@ -68,9 +72,11 @@ import {
   Starfish,
   SunDisc,
   TallGrassClump,
+  Speaker,
+  Table,
+  Telephone,
   Tent,
   ToolRack,
-  Train,
   TreeShake,
   WaterSplash,
   WateringCan,
@@ -157,8 +163,6 @@ function PreviewScene({
         return <IslandTerrain heightfield={hf} size={80} segments={120} />;
       case "sky-dome":
         return <SkyDome />;
-      case "penguin-clouds":
-        return <CloudDrift position={[0, 3, 0]} />;
       case "ocean":
         return (
           <>
@@ -240,10 +244,34 @@ function PreviewScene({
         return <Parasol lean={0.12} />;
       case "ice-cream-cart":
         return <IceCreamCart />;
-      case "penguin-train":
+      case "cd-disc":
+        return <CDDisc spin={1.5} />;
+      case "speaker":
+        return <Speaker />;
+      case "ladder":
+        return <Ladder />;
+      case "table":
+        return <Table />;
+      case "cigar":
+        return <Cigar position={[0, 0.5, 0]} rotationY={0.3} />;
+      case "telephone":
+        return <Telephone />;
+      case "lyrics-placard":
+        return <LyricsPlacard />;
+      case "cash-bill":
         return (
-          <group position={[0, 2, 0]}>
-            <Train moving />
+          <group>
+            <CashBill position={[-0.4, 0.8, 0]} />
+            <CashBill position={[0.3, 1.1, 0.2]} color="#4a7aaa" />
+            <CashBill position={[0, 0.5, -0.2]} color="#aa5a4a" scale={0.85} />
+          </group>
+        );
+      case "music-note":
+        return (
+          <group>
+            <MusicNote variant="eighth" position={[-0.4, 1.2, 0]} color="#3a3a3a" />
+            <MusicNote variant="beamed" position={[0.3, 1.5, 0]} color="#5a3a8a" />
+            <MusicNote variant="eighth" position={[0, 0.9, 0.3]} color="#8a3a3a" scale={0.25} />
           </group>
         );
       case "shop-counter":
@@ -645,16 +673,12 @@ function PreviewScene({
     entry.id !== "rain-sheet" &&
     entry.id !== "resort" &&
     entry.id !== "moon-disc" &&
-    entry.id !== "festoon-lights" &&
-    entry.id !== "penguin-clouds";
+    entry.id !== "festoon-lights";
 
   return (
     <>
-      {entry.id !== "moon-disc" && entry.id !== "penguin-clouds" && (
+      {entry.id !== "moon-disc" && (
         <color attach="background" args={[PALETTE.skyBot]} />
-      )}
-      {entry.id === "penguin-clouds" && (
-        <color attach="background" args={["#4a90c2"]} />
       )}
       {entry.id === "moon-disc" && (
         <color attach="background" args={["#1a2440"]} />
